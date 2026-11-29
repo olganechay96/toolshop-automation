@@ -21,5 +21,6 @@ public class HomePageTests : BaseTest
 
         var signInLink = Page.GetByRole(AriaRole.Link, new() { Name = "Sign in" });
         await Expect(signInLink).ToBeVisibleAsync();
+        await Expect(signInLink).ToHaveTextAsync("Sign in");
     }
 }
