@@ -3,26 +3,25 @@ namespace Toolshop.Core;
 
 public class BrowserSession
 {
-    private readonly string _baseUrl ;
     private IPlaywright _playwright = null!;
     private IBrowser _browser = null!;
     private IBrowserContext _context = null!;
-
-
-    public BrowserSession(string baseUrl)
+    private readonly TestSettings _settings;
+    
+    public BrowserSession(TestSettings settings)
     {
-        _baseUrl = baseUrl;
+        _settings = settings;
     }
 
     public async Task LaunchBrowserAsync()
     {
         _playwright = await Playwright.CreateAsync();
-        _browser = await _playwright.Chromium.LaunchAsync();
+        _browser = await _playwright.Chromium.LaunchAsync(new() { Headless = _settings.Headless });
     }
 
     public async Task<IPage> OpenNewPageAsync()
     {
-        _context = await _browser.NewContextAsync(new(){BaseURL = _baseUrl});
+        _context = await _browser.NewContextAsync(new() { BaseURL = _settings.BaseUrl });
         return await _context.NewPageAsync();
     }
 

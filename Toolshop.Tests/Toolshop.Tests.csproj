@@ -21,5 +21,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Toolshop.Core\Toolshop.Core.csproj" />
   </ItemGroup>
-
+  
+  <ItemGroup>
+    <None Update="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

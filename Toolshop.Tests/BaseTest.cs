@@ -5,14 +5,14 @@ namespace Toolshop.Tests;
 
 public abstract class BaseTest
 {
-    private const string BaseUrl = "https://practicesoftwaretesting.com";
     private BrowserSession _session = null!;
     protected IPage Page { get; private set; } = null!;
     
     [OneTimeSetUp]
     public async Task OneTimeSetUp()
     {
-        _session = new BrowserSession(BaseUrl);
+        var settings = TestSettingsLoader.Load();
+        _session = new BrowserSession(settings);
         await _session.LaunchBrowserAsync();
     }
 
