@@ -1,36 +1,26 @@
-﻿using Microsoft.Playwright;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Playwright;
 using Toolshop.Core;
 
 namespace Toolshop.Tests;
 
 public abstract class BaseTest
 {
-    private BrowserSession _session = null!;
+    private IBrowserContext _context = null!;
     protected IPage Page { get; private set; } = null!;
-    
-    [OneTimeSetUp]
-    public async Task OneTimeSetUp()
-    {
-        var settings = TestSettingsLoader.Load();
-        _session = new BrowserSession(settings);
-        await _session.LaunchBrowserAsync();
-    }
 
     [SetUp]
     public async Task SetUp()
     {
-        Page = await _session.OpenNewPageAsync();
+        var session = GlobalSetup.Services.GetRequiredService<BrowserSession>();
+
+        _context = await session.NewContextAsync();
+        Page = await _context.NewPageAsync();
     }
 
     [TearDown]
     public async Task TearDown()
     {
-        await _session.CloseContextAsync();
-    }
-
-    [OneTimeTearDown]
-    public async Task OneTimeTearDown()
-    {
-        await _session.CloseAllAsync();
+        if (_context is not null) await _context.CloseAsync();
     }
 }
