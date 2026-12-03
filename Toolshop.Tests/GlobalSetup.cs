@@ -22,6 +22,6 @@ public class GlobalSetup
     [OneTimeTearDown]
     public async Task OneTimeTearDown()
     {
-        await Services.DisposeAsync();
+        if (Services is not null) await Services.DisposeAsync();
     }
 }
