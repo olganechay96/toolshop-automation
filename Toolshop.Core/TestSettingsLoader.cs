@@ -29,6 +29,19 @@ public static class TestSettingsLoader
                 $"TestSettings.BaseUrl is not a valid absolute URL: '{settings.BaseUrl}'");
         }
 
+        if (settings.ActionTimeoutMs <= 0)
+        
+        {
+            throw new InvalidOperationException(
+                $"TestSettings.ActionTimeoutMs must be greater than 0, but was {settings.ActionTimeoutMs}");
+        }
+        
+        if (settings.ExpectTimeoutMs <= 0)
+        {
+            throw new InvalidOperationException(
+                $"TestSettings.ExpectTimeoutMs must be greater than 0, but was {settings.ExpectTimeoutMs}");
+        }
+
         return settings;
     }
 }

@@ -20,7 +20,10 @@ public class BrowserSession : IAsyncDisposable
 
     public async Task<IBrowserContext> NewContextAsync()
     {
-        return await _browser.NewContextAsync(new() { BaseURL = _settings.BaseUrl });
+        var context = await _browser.NewContextAsync(new() { BaseURL = _settings.BaseUrl });
+        context.SetDefaultTimeout(_settings.ActionTimeoutMs);
+        
+        return context;    
     }
 
     public async ValueTask DisposeAsync()

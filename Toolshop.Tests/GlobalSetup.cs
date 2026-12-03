@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Playwright;
 using Toolshop.Core;
 
 namespace Toolshop.Tests;
@@ -17,6 +18,9 @@ public class GlobalSetup
         Services = services.BuildServiceProvider();
         var session = Services.GetRequiredService<BrowserSession>();
         await session.LaunchBrowserAsync();
+
+        var settings = Services.GetRequiredService<TestSettings>();
+        Assertions.SetDefaultExpectTimeout(settings.ExpectTimeoutMs);
     }
 
     [OneTimeTearDown]
