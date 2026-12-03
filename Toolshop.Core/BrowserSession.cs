@@ -1,7 +1,7 @@
 ﻿using Microsoft.Playwright;
 namespace Toolshop.Core;
 
-public class BrowserSession
+public class BrowserSession : IAsyncDisposable
 {
     private IPlaywright _playwright = null!;
     private IBrowser _browser = null!;
@@ -23,7 +23,7 @@ public class BrowserSession
         return await _browser.NewContextAsync(new() { BaseURL = _settings.BaseUrl });
     }
 
-    public async Task CloseAllAsync()
+    public async ValueTask DisposeAsync()
     {
         if (_browser is not null) await _browser.CloseAsync();
         _playwright?.Dispose();

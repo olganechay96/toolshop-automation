@@ -22,11 +22,6 @@ public class GlobalSetup
     [OneTimeTearDown]
     public async Task OneTimeTearDown()
     {
-        if (Services is null) return; 
-
-        var session = Services.GetRequiredService<BrowserSession>();
-        await session.CloseAllAsync();
-
         await Services.DisposeAsync();
     }
 }

@@ -19,11 +19,16 @@ public static class TestSettingsLoader
         builder.AddEnvironmentVariables();
 
         var configuration = builder.Build();
+        
+        var settings = configuration.GetSection("TestSettings").Get<TestSettings>()
+        ?? throw new InvalidOperationException("Section 'TestSettings' not found in appsettings.json");
+        
+        if (!Uri.TryCreate(settings.BaseUrl, UriKind.Absolute, out _))
+        {
+            throw new InvalidOperationException(
+                $"TestSettings.BaseUrl is not a valid absolute URL: '{settings.BaseUrl}'");
+        }
 
-        var settings = configuration.GetSection("TestSettings").Get<TestSettings>();
-
-        return settings
-            ?? throw new InvalidOperationException(
-                "Section 'TestSettings' not found in appsettings.json");
+        return settings;
     }
 }
