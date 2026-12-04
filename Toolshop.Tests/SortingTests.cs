@@ -10,7 +10,7 @@ public class SortingTests : BaseTest
         var homePage = new HomePage(Page);
         await homePage.OpenAsync();
 
-        var prices = await homePage.SortAndGetPricesAsync("price,asc");
+        var prices = await homePage.SortByAsync("price,asc");
 
         Assert.That(prices, Is.Ordered.Ascending);
     }
@@ -21,7 +21,7 @@ public class SortingTests : BaseTest
         var homePage = new HomePage(Page);
         await homePage.OpenAsync();
 
-        var prices = await homePage.SortAndGetPricesAsync("price,desc");
+        var prices = await homePage.SortByAsync("price,desc");
 
         Assert.That(prices, Is.Ordered.Descending);
     }

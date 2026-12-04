@@ -30,7 +30,6 @@ public class SearchTests : BaseTest
 
         Assert.That(searchResult, Is.Empty);
 
-        var noResultMessage = Page.Locator("[data-test='no-results']");
-        await Expect(noResultMessage).ToBeVisibleAsync();
+        await Expect(homePage.NoResultsMessage).ToBeVisibleAsync();
     }
 }
