@@ -2,9 +2,9 @@
 using Microsoft.Playwright;
 using Toolshop.Core;
 
-namespace Toolshop.Tests.Ui;
+namespace Toolshop.Tests.UI;
 
-public abstract class BaseUiTest
+public abstract class BaseUITest
 {
     private IBrowserContext _context = null!;
     protected IPage Page { get; private set; } = null!;

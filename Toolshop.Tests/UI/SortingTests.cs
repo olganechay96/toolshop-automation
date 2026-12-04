@@ -1,8 +1,8 @@
 using Toolshop.Core.Pages;
 
-namespace Toolshop.Tests.Ui;
+namespace Toolshop.Tests.UI;
 
-public class SortingTests : BaseUiTest
+public class SortingTests : BaseUITest
 {
     [Test]
     public async Task Sorting_ByPriceAscending_OrdersProductsByPrice()
