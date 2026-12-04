@@ -26,6 +26,11 @@ public class BrowserSession : IAsyncDisposable
         return context;    
     }
 
+    public async Task<IAPIRequestContext> NewApiContextAsync()
+    {
+        return await _playwright.APIRequest.NewContextAsync(new() { BaseURL = _settings.ApiBaseUrl });
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (_browser is not null) await _browser.CloseAsync();

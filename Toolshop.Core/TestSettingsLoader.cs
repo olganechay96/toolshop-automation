@@ -29,6 +29,12 @@ public static class TestSettingsLoader
                 $"TestSettings.BaseUrl is not a valid absolute URL: '{settings.BaseUrl}'");
         }
 
+        if (!Uri.TryCreate(settings.ApiBaseUrl, UriKind.Absolute, out _))
+        {
+            throw new InvalidOperationException(
+                $"TestSettings.ApiBaseUrl is not a valid absolute URL: '{settings.ApiBaseUrl}'");
+        }
+
         if (settings.ActionTimeoutMs <= 0)   
         {
             throw new InvalidOperationException(

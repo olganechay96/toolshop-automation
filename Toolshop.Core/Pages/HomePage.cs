@@ -25,7 +25,11 @@ public class HomePage
 
     public async Task OpenAsync()
     {
-        await _page.GotoAsync("/");
+        await _page.RunAndWaitForResponseAsync(
+        async () => await _page.GotoAsync("/"),
+        r => r.Url.EndsWith("/products") && r.Status == 200);
+        
+        await Expect(ProductNames.First).ToBeVisibleAsync();
     }
 
     public async Task<IReadOnlyList<string>> SearchAsync(string query)

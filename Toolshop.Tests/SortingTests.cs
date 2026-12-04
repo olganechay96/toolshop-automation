@@ -5,6 +5,7 @@ namespace Toolshop.Tests;
 public class SortingTests : BaseTest
 {
     [Test]
+    [Repeat(5)]
     public async Task Sorting_ByPriceAscending_OrdersProductsByPrice()
     {
         var homePage = new HomePage(Page);
@@ -16,6 +17,7 @@ public class SortingTests : BaseTest
     }
 
     [Test]
+    [Repeat(5)]
     public async Task Sorting_ByPriceDescending_OrdersProductsByPrice()
     {
         var homePage = new HomePage(Page);
