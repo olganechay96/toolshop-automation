@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Reflection.Metadata.Ecma335;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
@@ -32,7 +31,7 @@ public class HomePage
     public async Task<IReadOnlyList<string>> SearchAsync(string query)
     {
         await SearchInput.FillAsync(query);
-        
+
         var response = await _page.RunAndWaitForResponseAsync(
             async () => await SearchButton.ClickAsync(),
             r => r.Url.Contains("/products/search") && r.Status == 200);
@@ -47,24 +46,24 @@ public class HomePage
         return names;
     }
 
-    public async Task<IReadOnlyList<decimal>> SortAndGetPricesAsync(string sortingType)
+    public async Task<IReadOnlyList<decimal>> SortByAsync(string sortingType)
     {
         var response = await _page.RunAndWaitForResponseAsync(
-        async () => await SortSelect.SelectOptionAsync(sortingType),
-        r => r.Url.EndsWith("/products")
-        && r.Request.PostData != null
-        && r.Request.PostData.Contains(sortingType)
-        && r.Status == 200);
-        
+            async () => await SortSelect.SelectOptionAsync(sortingType),
+            r => r.Url.EndsWith("/products")
+            && r.Request.PostData != null
+            && r.Request.PostData.Contains(sortingType)
+            && r.Status == 200);
+
         var json = await response.JsonAsync();
         var apiNames = json!.Value.GetProperty("data")
         .EnumerateArray()
         .Select(p => p.GetProperty("name").GetString()!)
         .ToArray();
-        
+
         await Expect(ProductNames).ToHaveTextAsync(apiNames);
         await Expect(ProductPrices).ToHaveCountAsync(apiNames.Length);
-        
+
         var priceTexts = await ProductPrices.AllTextContentsAsync();
         var prices = priceTexts.Select(x => decimal.Parse(x.Trim().Replace("$", ""), CultureInfo.InvariantCulture)).ToList();
 
