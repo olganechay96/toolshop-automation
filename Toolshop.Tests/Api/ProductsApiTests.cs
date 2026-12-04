@@ -1,16 +1,14 @@
-using Toolshop.Core.Api;
+using Toolshop.Core.Dto;
 
-namespace Toolshop.Tests;
+namespace Toolshop.Tests.Api;
 
 public class ProductsApiTests : BaseApiTest
 {
     [Test]
     public async Task GetProductByExistingId_ReturnsValidProduct()
     {
-        var productApiClient = new ProductsClient(Request);
         var expectedProductId = await Products.GetFirstProductIdAsync();
-        var product = await productApiClient.GetProductAsync(expectedProductId);
-
+        var product = await Products.GetProductAsync(expectedProductId);
 
         Assert.Multiple(() =>
         {

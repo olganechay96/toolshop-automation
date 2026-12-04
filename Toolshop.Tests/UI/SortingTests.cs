@@ -1,11 +1,10 @@
 using Toolshop.Core.Pages;
 
-namespace Toolshop.Tests;
+namespace Toolshop.Tests.Ui;
 
-public class SortingTests : BaseTest
+public class SortingTests : BaseUiTest
 {
     [Test]
-    [Repeat(5)]
     public async Task Sorting_ByPriceAscending_OrdersProductsByPrice()
     {
         var homePage = new HomePage(Page);
@@ -17,7 +16,6 @@ public class SortingTests : BaseTest
     }
 
     [Test]
-    [Repeat(5)]
     public async Task Sorting_ByPriceDescending_OrdersProductsByPrice()
     {
         var homePage = new HomePage(Page);

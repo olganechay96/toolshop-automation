@@ -1,5 +1,5 @@
 using Microsoft.Playwright;
-using Toolshop.Core.Api.DTO;
+using Toolshop.Core.Dto;
 
 namespace Toolshop.Core.Api;
 

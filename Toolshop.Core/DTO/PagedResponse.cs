@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Toolshop.Core.Api;
+namespace Toolshop.Core.Dto;
 
 public record PagedResponse<T>
 {

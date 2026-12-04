@@ -2,9 +2,9 @@ using Microsoft.Playwright;
 using Toolshop.Core.Pages;
 using static Microsoft.Playwright.Assertions;
 
-namespace Toolshop.Tests;
+namespace Toolshop.Tests.Ui;
 
-public class HomePageTests : BaseTest
+public class HomePageTests : BaseUiTest
 {
     [Test]
     public async Task HomePage_Opens()

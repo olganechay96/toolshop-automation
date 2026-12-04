@@ -3,7 +3,7 @@ using Microsoft.Playwright;
 using Toolshop.Core;
 using Toolshop.Core.Api;
 
-namespace Toolshop.Tests;
+namespace Toolshop.Tests.Api;
 
 public abstract class BaseApiTest
 {

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Toolshop.Core.Api.DTO;
+namespace Toolshop.Core.Dto;
 
 public record ProductDto
 {

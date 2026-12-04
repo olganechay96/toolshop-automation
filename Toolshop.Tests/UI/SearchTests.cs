@@ -1,9 +1,9 @@
 using Toolshop.Core.Pages;
 using static Microsoft.Playwright.Assertions;
 
-namespace Toolshop.Tests;
+namespace Toolshop.Tests.Ui;
 
-public class SearchTests : BaseTest
+public class SearchTests : BaseUiTest
 {
     [TestCase ("Hammer")]
     [TestCase ("Washer")]
