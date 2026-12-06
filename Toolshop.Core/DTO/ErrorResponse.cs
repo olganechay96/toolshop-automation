@@ -5,5 +5,5 @@ namespace Toolshop.Core.Dto;
 public record ErrorResponse
 {
     [JsonPropertyName("message")]
-    public string Message { get; init; } = "";
+    public required string Message { get; init; }
 }

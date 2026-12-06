@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+
 namespace Toolshop.Core;
 
 public class BrowserSession : IAsyncDisposable
@@ -25,10 +26,20 @@ public class BrowserSession : IAsyncDisposable
         
         return context;    
     }
-
-    public async Task<IAPIRequestContext> NewApiContextAsync()
+    
+    public async Task<IAPIRequestContext> NewApiContextAsync(string? token = null)
     {
-        return await _playwright.APIRequest.NewContextAsync(new() { BaseURL = _settings.ApiBaseUrl });
+        var options = new APIRequestNewContextOptions { BaseURL = _settings.ApiBaseUrl };
+        
+        if (!string.IsNullOrEmpty(token))
+        {
+            options.ExtraHTTPHeaders = new Dictionary<string, string>
+            {
+                ["Authorization"] = $"Bearer {token}"
+            };
+        }
+        
+        return await _playwright.APIRequest.NewContextAsync(options);
     }
 
     public async ValueTask DisposeAsync()
